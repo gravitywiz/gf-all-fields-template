@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.3 | December 16, 2026
+
+- Updated custom `{all_fields}` templates to match Gravity Forms 3.3+ by including stored values for fields hidden by conditional logic. To keep omitting these values from a custom template, use `{all_fields:respect_conditional_logic}`. On earlier Gravity Forms versions, templates continue to omit them by default.
+
 ## 0.13.2 | August 19, 2026
 
 - Fixed issue where All Fields Template output could generate Gravity Forms 3.0 and PHP 8.1 deprecation notices.
