@@ -34,6 +34,12 @@
  *
  *     Hide all pricing fields (i.e. order summary).
  *
+ * - **`{all_fields:respect_conditional_logic}`**
+ *
+ *     Omit fields hidden by conditional logic when rendering a custom template.
+ *     On Gravity Forms 3.3+, custom templates otherwise include any stored values for these fields, matching core.
+ *     On older versions, custom templates already omit these fields by default.
+ *
  * ## Filtering Usage
  *
  * - **`:filter`**
@@ -453,6 +459,10 @@ class GW_All_Fields_Template {
 		$no_hidden               = in_array( 'nohidden', $modifiers_array );
 		$display_product_summary = false;
 
+		// Gravity Forms 3.3 stopped evaluating conditional logic for {all_fields}.
+		$respect_conditional_logic = version_compare( GFForms::$version, '3.3.0', '<' )
+			|| in_array( 'respect_conditional_logic', array_map( 'trim', $modifiers_array ), true );
+
 		foreach ( $form['fields'] as $field ) {
 
 			$field_value = '';
@@ -464,7 +474,7 @@ class GW_All_Fields_Template {
 				case 'section':
 					$field_value = false;
 
-					if ( GFFormsModel::is_field_hidden( $form, $field, array(), $lead ) ) {
+					if ( $respect_conditional_logic && GFFormsModel::is_field_hidden( $form, $field, array(), $lead ) ) {
 						break;
 					}
 
@@ -506,7 +516,7 @@ class GW_All_Fields_Template {
 						if ( $display_product_summary ) {
 							break;
 						}
-					} elseif ( GFFormsModel::is_field_hidden( $form, $field, array(), $lead ) ) {
+					} elseif ( $respect_conditional_logic && GFFormsModel::is_field_hidden( $form, $field, array(), $lead ) ) {
 						// ignore fields hidden by conditional logic
 						break;
 					}
